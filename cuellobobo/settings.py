@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'category',
     'accounts',
+    'store',
 ]
 
 MIDDLEWARE = [
@@ -124,6 +125,13 @@ STATICFILES_DIRS = [
 ]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+#Media files (uploads)
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / "media"
+MEDIAFILES_DIRS = [
+    BASE_DIR / "cuellobobo" / "media",
+]
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
