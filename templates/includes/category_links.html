@@ -1,0 +1,18 @@
+<ul class="list-unstyled mb-0">
+	{% for category in links %}
+		<li class="mb-1">
+			<a class="{{ category_link_class|default:'dropdown-item' }} fw-semibold" href="{{ category.get_absolute_url }}">
+				{{ category.name }}
+			</a>
+			<ul class="list-unstyled mb-0">
+				{% for subcategory in category.menu_subcategories %}
+					<li>
+						<a class="{{ subcategory_link_class|default:'dropdown-item ps-4' }}" href="{{ subcategory.get_absolute_url }}">
+							{{ subcategory.name }}
+						</a>
+					</li>
+				{% endfor %}
+			</ul>
+		</li>
+	{% endfor %}
+</ul>

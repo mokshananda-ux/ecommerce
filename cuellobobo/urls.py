@@ -19,9 +19,13 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 from . import views
+from django.urls import include
+from store import views as store_views
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
+    path('store/', include('store.urls')),
+    path('<slug:category_slug>/', store_views.store, name='products_by_category'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
